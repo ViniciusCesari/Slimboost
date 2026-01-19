@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SlimBoost - Batido sabor cacao para potenciar tu metabolismo y perder peso saludablemente.">
+    <title>SlimBoost | Potenciador de Rendimiento Argentina</title>
+    <style>
+        /* --- CSS: Estilo de Alta Conversión Adaptado para SlimBoost --- */
+        
+        :root {
+            /* Colores extraídos del empaque de SlimBoost */
+            --primary-color: #2c529c; /* Azul intenso del empaque */
+            --secondary-color: #e31e24; /* Rojo de los acentos */
+            --text-dark: #2c3e50;
+            --price-color: #27ae60; /* Verde para oferta (psicología de precios) */
+            --bg-light: #f4f7f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fff;
+        }
+
+        /* Botão CTA Pulsante */
+        .btn-cta {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(227, 30, 36, 0.4);
+            transition: transform 0.3s;
+            border: 3px solid #fff;
+            animation: pulse 2s infinite;
+            margin-top: 15px;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            background: #c1181d;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(227, 30, 36, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(227, 30, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(227, 30, 36, 0); }
+        }
+
+        /* Preço Box */
+        .price-tag {
+            background: #fff;
+            color: var(--text-dark);
+            padding: 15px 30px;
+            border-radius: 15px;
+            display: inline-block;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.1rem;
+            display: block;
+        }
+
+        .new-price {
+            color: var(--secondary-color);
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul { list-style: none; display: flex; gap: 20px; }
+        nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            padding: 140px 0 60px 0;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 2.8rem; margin-bottom: 15px; color: var(--primary-color); }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin: auto; }
+        
+        .product-hero-img {
+            max-width: 100%;
+            height: auto;
+            max-height: 450px;
+            margin: 30px 0;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.15));
+        }
+
+        /* Seções Gerais */
+        section { padding: 80px 0; }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+        }
+
+        /* Benefícios (Estilo Grid) */
+        .beneficios { background: #fff; }
+        .grid-beneficios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .beneficio-item {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #f0f0f0;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .beneficio-item:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .beneficio-item h3 { color: var(--primary-color); margin: 15px 0 10px; }
+        .icon-ben { font-size: 2rem; color: var(--secondary-color); }
+
+        /* Ingredientes */
+        .ingredientes { background: var(--bg-light); }
+        .grid-ingredientes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .ingrediente-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--secondary-color);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+        .ingrediente-card h3 { color: var(--primary-color); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+
+        /* Uso */
+        .como-usar { background: #fff; }
+        .grid-pasos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 10px rgba(44, 82, 156, 0.3);
+        }
+        .note-box {
+            background: #ffecec;
+            color: #c0392b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            text-align: center;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a2a3a;
+            color: #ecf0f1;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav ul { display: none; }
+            .new-price { font-size: 2.5rem; }
+            .grid-pasos { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">SLIMBOOST</div>
+            <nav>
+                <ul>
+                    <li><a href="#beneficios">Beneficios</a></li>
+                    <li><a href="#ingredientes">Ingredientes</a></li>
+                    <li><a href="#uso">Modo de Uso</a></li>
+                    <li><a href="#comprar" style="color: var(--secondary-color); font-weight: bold;">PEDIR AHORA</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container" style="flex-direction: column;">
+            <h1>¡Potencia tu rendimiento!</h1>
+            <p>Batido sabor cacao que intensifica el metabolismo, favorece la digestión y transforma la grasa en energía.</p>
+            
+            <img src="slimboost.png" alt="SlimBoost Suplemento en polvo" class="product-hero-img">
+
+            <div class="price-tag">
+                <span class="old-price">69800 ARS</span>
+                <span class="new-price">34900 ARS</span>
+                <p style="font-weight: bold; color: var(--secondary-color); font-size: 0.9rem; margin-top: 5px;">¡50% DE DESCUENTO HOY!</p>
+            </div>
+
+            <br>
+            <a href="https://16mwj.doctorimpact.com/l" class="btn-cta">PEDIR SLIMBOOST AHORA</a>
+        </div>
+    </section>
+
+    <section id="beneficios" class="beneficios">
+        <div class="container" style="flex-direction: column;">
+            <h2 class="section-title">¿Por qué elegir SlimBoost?</h2>
+            <div class="grid-beneficios">
+                <div class="beneficio-item">
+                    <div class="icon-ben">🔥</div>
+                    <h3>Quema Grasa</h3>
+                    <p>Favorece la pérdida de tejido graso y el descenso de peso gracias a sus ingredientes activos.</p>
+                </div>
+                <div class="beneficio-item">
+                    <div class="icon-ben">⚡</div>
+                    <h3>Más Energía</h3>
+                    <p>Transforma la grasa en energía necesaria para tus actividades diarias.</p>
+                </div>
+                <div class="beneficio-item">
+                    <div class="icon-ben">💗</div>
+                    <h3>Metabolismo Activo</h3>
+                    <p>Estimula el metabolismo incrementando la cantidad de calorías que el cuerpo utiliza.</p>
+                </div>
+                <div class="beneficio-item">
+                    <div class="icon-ben">🍽️</div>
+                    <h3>Control del Apetito</h3>
+                    <p>Genera sensación de saciedad ayudándote a controlar el apetito durante el día.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ingredientes" class="ingredientes">
+        <div class="container" style="flex-direction: column;">
+            <h2 class="section-title">La ciencia detrás de SlimBoost</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Ingredientes naturales y efectivos</p>
+            <div class="grid-ingredientes">
+                <div class="ingrediente-card">
+                    <h3>🧬 Proteínas de Suero</h3>
+                    <p>Logra el más alto porcentaje de proteínas y aminoácidos, favoreciendo la pérdida de tejido graso. Obtenido por ultrafiltración.</p>
+                </div>
+                <div class="ingrediente-card">
+                    <h3>☕ Cafeína Anhidra</h3>
+                    <p>Funciona como estimulante metabólico, incrementando la cantidad de calorías que el cuerpo utiliza durante un día de actividad.</p>
+                </div>
+                <div class="ingrediente-card">
+                    <h3>🚀 L-Carnitina</h3>
+                    <p>Facilita la entrada de la molécula de grasa para ser utilizada como combustible necesario en las tareas diarias.</p>
+                </div>
+                <div class="ingrediente-card">
+                    <h3>🛡️ L-Taurina</h3>
+                    <p>Aminoácido particular que interviene en el fortalecimiento de la interacción química de la membrana celular.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="uso" class="como-usar">
+        <div class="container" style="flex-direction: column;">
+            <h2 class="section-title">Modo de Uso</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Cómo incorporar SlimBoost a tu rutina diaria</p>
+            
+            <div class="grid-pasos">
+                <div>
+                    <div class="step-circle">1</div>
+                    <h3>Preparación</h3>
+                    <p>Disuelva 20 gr. (un sobrecito) en 200 cm3 de agua, o leche.</p>
+                </div>
+                <div>
+                    <div class="step-circle">2</div>
+                    <h3>Momento</h3>
+                    <p>Tómelo a media mañana para obtener mejores resultados.</p>
+                </div>
+                <div>
+                    <div class="step-circle">3</div>
+                    <h3>Frecuencia</h3>
+                    <p>Consuma diariamente como parte de su plan de alimentación saludable.</p>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <strong>Nota:</strong> Aporta 62,40 calorías disuelto en agua y 114,9 calorías disuelto en leche descremada.
+            </div>
+        </div>
+    </section>
+
+    <section id="comprar" style="background: linear-gradient(rgba(44, 82, 156, 0.9), rgba(44, 82, 156, 0.9)), url('slimboost.jpg'); background-size: cover; padding: 100px 0;">
+        <div class="container" style="justify-content: center;">
+            <div style="background: #fff; padding: 40px; border-radius: 20px; max-width: 600px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                <h2 style="color: var(--primary-color); margin-bottom: 10px;">¡OFERTA FLASH ARGENTINA!</h2>
+                <p>Consigue tu cuerpo ideal con SlimBoost.</p>
+                
+                <div class="price-tag" style="background: #f9f9f9; width: 100%;">
+                    <p style="color: #666;">Precio promocional:</p>
+                    <span class="old-price">69800 ARS</span>
+                    <span class="new-price" style="color: #e74c3c;">34900 ARS</span>
+                </div>
+
+                <div style="margin: 20px 0; text-align: left; padding-left: 20px;">
+                    <p>✅ Envío Rápido a toda Argentina</p>
+                    <p>✅ Pago Seguro al recibir</p>
+                    <p>✅ Stock Limitado</p>
+                </div>
+
+                <a href="https://16mwj.doctorimpact.com/l" class="btn-cta" style="width: 100%;">PEDIR AHORA (50% OFF)</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="flex-direction: column;">
+            <p>&copy; 2026 SlimBoost Argentina. Todos los derechos reservados.</p>
+            <div style="margin-top: 20px; color: #95a5a6; font-size: 0.75rem; text-align: justify; max-width: 800px;">
+                <p><strong>Descargo de responsabilidad:</strong> Los resultados pueden variar de persona a persona. Este producto es un suplemento dietario y no intenta diagnosticar, tratar, curar o prevenir ninguna enfermedad. Se recomienda combinar con una alimentación balanceada y actividad física regular. Consulte a su médico antes de comenzar cualquier programa de suplementación.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
